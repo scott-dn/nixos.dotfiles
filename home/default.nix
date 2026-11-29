@@ -42,6 +42,7 @@
     google-chrome
     slack
     goldendict-ng
+    vscode
 
     discord
     proton-vpn
