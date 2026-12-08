@@ -6,7 +6,11 @@
     dotDir = config.home.homeDirectory;
     enableCompletion = true;
     autosuggestion.enable = true;
-    syntaxHighlighting.enable = true;
+    syntaxHighlighting = {
+      enable = true;
+      # Default comment style is fg=8 (bright black 0x5c6370), nearly invisible on the 0x1e2127 background.
+      styles.comment = "fg=#7f848e";
+    };
     history.size = 10000;
 
     oh-my-zsh = {
