@@ -1,6 +1,6 @@
 # nixos.dotfiles
 
-NixOS 26.05 + KDE Plasma 6, managed with a flake, home-manager, plasma-manager and nix4nvchad.
+NixOS 26.11 + KDE Plasma 6, managed with a flake, home-manager, plasma-manager and nix4nvchad.
 
 | Path                         | Purpose                                                       |
 | ---------------------------- | ------------------------------------------------------------- |
@@ -17,7 +17,7 @@ NixOS 26.05 + KDE Plasma 6, managed with a flake, home-manager, plasma-manager a
 
 ## New machine
 
-1. Install NixOS 26.05 with user `scott-dang`, then clone and regenerate the hardware config.
+1. Install NixOS 26.11 with user `scott-dang`, then clone and regenerate the hardware config.
    The committed one holds this laptop's disk UUIDs and will not boot elsewhere.
 
 ```bash
