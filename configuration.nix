@@ -80,6 +80,18 @@
   };
   console.useXkbConfig = true;
 
+  # unifont comes from NixOS's default font set. Since 26.11 its Upper plane
+  # covers emoji and outranks Noto Color Emoji in fontconfig fallback, so
+  # terminals draw monochrome bitmap glyphs. Prefer Noto and reject unifont.
+  fonts.fontconfig.defaultFonts.emoji = [ "Noto Color Emoji" ];
+  fonts.fontconfig.localConf = ''
+    <selectfont>
+      <rejectfont>
+        <glob>*/unifont*</glob>
+      </rejectfont>
+    </selectfont>
+  '';
+
   # Enable CUPS to print documents.
   services.printing.enable = true;
 
