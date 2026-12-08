@@ -47,6 +47,8 @@ in
       # Middle: window list. The active one reads by its blue background.
       setw -g window-status-format "#[fg=#b6bdca,bg=#22262e] #I #W "
       setw -g window-status-current-format "#[fg=#1e222a,bg=#61afef,bold]  #I #W  "
+      # tmux 3.8 defaults the current window to underscore; the blue block is enough.
+      setw -g window-status-current-style "none"
 
       # Right: date, time, cpu, mem, disk, battery.
       set -g status-right-length 120
