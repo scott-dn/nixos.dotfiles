@@ -1,6 +1,6 @@
 # nixos.dotfiles
 
-NixOS 26.11 + KDE Plasma 6, managed with a flake, home-manager, plasma-manager and nix4nvchad.
+NixOS 26.11 + KDE Plasma, managed with a flake, home-manager, plasma-manager and nix4nvchad.
 
 | Path                         | Purpose                                                       |
 | ---------------------------- | ------------------------------------------------------------- |

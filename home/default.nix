@@ -19,6 +19,16 @@
 
   # User packages with no module of their own (CLI tools, fonts, apps).
   home.packages = with pkgs; [
+    # --- Docs ---
+    man-pages
+    man-pages-posix
+
+    # --- C toolchain (pairs with sessionVariables below) ---
+    gnumake
+    pkg-config
+    liburing
+
+    # --- CLI utilities ---
     wget
     curl
     ripgrep
@@ -32,22 +42,34 @@
     wl-clipboard
     btop
 
+    # --- Fonts ---
     nerd-fonts.jetbrains-mono
 
+    # --- JS runtime ---
     nodejs_26
     pnpm_12
 
+    # --- Dev tools ---
     terraform
     claude-code
+    vscode
+
+    # --- Work apps ---
     google-chrome
     slack
     goldendict-ng
-    vscode
 
+    # --- Personal apps ---
     discord
     proton-vpn
     steam
     vlc
     qbittorrent
   ];
+
+  home.sessionVariables = {
+    NIX_CFLAGS_COMPILE = "-isystem ${pkgs.liburing.dev}/include";
+    NIX_LDFLAGS = "-L${pkgs.liburing}/lib";
+    PKG_CONFIG_PATH = "${pkgs.liburing.dev}/lib/pkgconfig";
+  };
 }
