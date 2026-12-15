@@ -24,6 +24,7 @@
     man-pages-posix
 
     # --- C toolchain (pairs with sessionVariables below) ---
+    gcc
     gnumake
     pkg-config
     liburing
@@ -68,8 +69,8 @@
   ];
 
   home.sessionVariables = {
-    NIX_CFLAGS_COMPILE = "-isystem ${pkgs.liburing.dev}/include";
-    NIX_LDFLAGS = "-L${pkgs.liburing}/lib";
+    CPATH = "${pkgs.liburing.dev}/include";
+    LIBRARY_PATH = "${pkgs.liburing}/lib";
     PKG_CONFIG_PATH = "${pkgs.liburing.dev}/lib/pkgconfig";
   };
 }
