@@ -4,6 +4,7 @@
   imports = [
     ./alacritty.nix
     ./direnv.nix
+    ./fzf.nix
     ./git.nix
     ./lazygit.nix
     ./neovim.nix
@@ -34,7 +35,6 @@
     curl
     ripgrep
     fd
-    fzf
     lsd
     bat
     diff-so-fancy
