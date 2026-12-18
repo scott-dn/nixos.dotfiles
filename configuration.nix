@@ -11,6 +11,16 @@
   boot.loader.efi.canTouchEfiVariables = true;
   boot.kernelPackages = pkgs.linuxPackages_latest; # Use latest kernel.
 
+  # Swap: zram (compressed, in RAM, preferred) + disk swap file as overflow.
+  # Total ≈ 16 GiB: zram defaults to 50% of RAM (~7 GiB on 14 GiB) + 8 GiB file.
+  zramSwap.enable = true;
+  swapDevices = [
+    {
+      device = "/var/lib/swapfile";
+      size = 8 * 1024; # MiB
+    }
+  ];
+
   networking.hostName = "nixos"; # Define your hostname.
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
 
