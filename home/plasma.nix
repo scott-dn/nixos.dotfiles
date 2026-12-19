@@ -15,6 +15,14 @@
       };
     };
 
+    # PowerDevil (not logind) handles lid/idle sleep in a Plasma session, and its
+    # default is plain suspend, which ignores systemd's HibernateDelaySec.
+    # "standbyThenHibernate" = suspend, then hibernate after HibernateDelaySec.
+    powerdevil = {
+      AC.whenSleepingEnter = "standbyThenHibernate";
+      battery.whenSleepingEnter = "standbyThenHibernate";
+    };
+
     input.keyboard = {
       layouts = [ { layout = "us"; } ];
       options = [
