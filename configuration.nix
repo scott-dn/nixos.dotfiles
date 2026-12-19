@@ -12,7 +12,7 @@
   boot.kernelPackages = pkgs.linuxPackages_latest; # Use latest kernel.
 
   # Swap: zswap (compressed RAM cache in front of the disk swap file; cold
-  # pages are evicted to disk). Total swap = 8 GiB file. Don't combine with zram.
+  # pages are evicted to disk). Total swap = 16 GiB file. Don't combine with zram.
   boot.zswap = {
     enable = true;
     compressor = "lz4"; # fast; lower ratio than zstd
@@ -24,12 +24,26 @@
     zpool = "zsmalloc";
   };
   zramSwap.enable = false; # explicit: zswap and zram shouldn't be combined
+
+  # Persistent swap file, also the hibernation target.
   swapDevices = [
     {
       device = "/var/lib/swapfile";
-      size = 8 * 1024; # MiB
+      size = 16 * 1024; # MiB, set to >= RAM per machine so the hibernate image fits
     }
   ];
+
+  # Resume: the (always-systemd) initrd finds the swap file via the
+  # HibernateLocation EFI variable that systemd sets on hibernate, so no
+  # resume_offset is needed on UEFI. Do NOT set boot.resumeDevice: its resume=
+  # kernel param overrides the EFI variable and would then need resume_offset.
+
+  systemd.sleep.settings.Sleep = {
+    AllowSuspend = "yes";
+    AllowHibernation = "yes";
+    AllowSuspendThenHibernate = "yes";
+    HibernateDelaySec = "30min"; # suspend-then-hibernate: hibernate after 30 min
+  };
 
   networking.hostName = "nixos"; # Define your hostname.
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
