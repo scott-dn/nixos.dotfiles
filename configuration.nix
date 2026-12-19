@@ -11,9 +11,19 @@
   boot.loader.efi.canTouchEfiVariables = true;
   boot.kernelPackages = pkgs.linuxPackages_latest; # Use latest kernel.
 
-  # Swap: zram (compressed, in RAM, preferred) + disk swap file as overflow.
-  # Total ≈ 16 GiB: zram defaults to 50% of RAM (~7 GiB on 14 GiB) + 8 GiB file.
-  zramSwap.enable = true;
+  # Swap: zswap (compressed RAM cache in front of the disk swap file; cold
+  # pages are evicted to disk). Total swap = 8 GiB file. Don't combine with zram.
+  boot.zswap = {
+    enable = true;
+    compressor = "lz4"; # fast; lower ratio than zstd
+    maxPoolPercent = 25;
+    shrinkerEnabled = true; # proactively write cold pages to the swap file
+    # After the pool hits its limit, only accept new pages again once usage
+    # drops below 90% of the limit (hysteresis, avoids thrashing at the edge).
+    acceptThresholdPercent = 90;
+    zpool = "zsmalloc";
+  };
+  zramSwap.enable = false; # explicit: zswap and zram shouldn't be combined
   swapDevices = [
     {
       device = "/var/lib/swapfile";
