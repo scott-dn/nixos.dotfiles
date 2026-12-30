@@ -9,6 +9,7 @@ NixOS 26.11 + KDE Plasma, managed with a flake, home-manager, plasma-manager and
 | `home/`                      | User config, one module per tool (`default.nix` imports them) |
 | `home/nvchad/`               | NvChad Lua config, copied to `~/.config/nvim` on switch       |
 | `hardware-configuration.nix` | Generated for this machine only                               |
+| `wallpaper.jpg`              | Desktop wallpaper, set from `home/plasma.nix`                 |
 
 ## Before `nixos-rebuild switch`
 
@@ -63,6 +64,8 @@ nvim --headless '+Lazy! sync' +qa                       # update lazy.nvim plugi
 nix-collect-garbage                                     # delete store paths no generation references (frees disk)
 ```
 
+GC also runs weekly on its own (`nix.gc` in `configuration.nix`) and prunes system generations to the last 3.
+
 ## Upgrade release
 
 Change both URLs in `flake.nix` to the same release (e.g. `nixos-26.11` and `release-26.11`), then update as above.
@@ -90,6 +93,7 @@ NvChad via nix4nvchad; `flake.nix` imports its module with `starterRepo = ./home
 ## Notes
 
 - Panels are recreated from `home/plasma.nix`; edit there, not by hand.
-- Existing config files are renamed to `*.backup` on the first switch.
+- When home-manager takes over a file that already exists, it renames the original to `*.backup`.
+  If a `.backup` is already there, the switch fails; delete the stale one and retry.
 - Nix never deletes your data (`~/.gnupg`, `~/.local/share/Steam`, ...). Back up GPG keys separately.
 - NixOS and home-manager use different option names (e.g. `programs.git.config` vs `.settings`); check which file a block is in.

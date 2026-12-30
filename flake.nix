@@ -10,7 +10,7 @@
     plasma-manager = {
       url = "github:nix-community/plasma-manager";
       inputs.nixpkgs.follows = "nixpkgs";
-      inputs.home-manager.follows = "home-manager";
+      inputs.home-manager.follows = "home-manager"; # it's an HM module: reuse our copy, don't lock a second
     };
 
     nix4nvchad = {
@@ -34,8 +34,8 @@
           ./configuration.nix
           home-manager.nixosModules.home-manager
           {
-            home-manager.useGlobalPkgs = true;
-            home-manager.useUserPackages = true;
+            home-manager.useGlobalPkgs = true; # share system pkgs/nixpkgs.config, no second nixpkgs eval
+            home-manager.useUserPackages = true; # home.packages go to /etc/profiles, not ~/.nix-profile
             home-manager.backupFileExtension = "backup";
             home-manager.sharedModules = [
               plasma-manager.homeModules.plasma-manager
